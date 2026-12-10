@@ -1191,78 +1191,71 @@ button[disabled], .wt-featured-nav [disabled].secondary-navigation__link {
 .card-contact-wrap {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  gap: 8px;
   width: 100%;
-}
-.card__quick-add-container--desktop .card-contact-wrap {
-  padding: 8px;
-  border-radius: 8px;
-  background-color: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 .card-contact__label {
   margin: 0;
   font-family: var(--font-base);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
   color: var(--color-headings-text, var(--color-text));
 }
-.card__quick-add-container .card-contact__label {
-  font-size: 13px;
+.card__quick-add-container--desktop .card-contact__label {
+  padding: 4px 12px;
+  border-radius: var(--border-radius-button);
+  background-color: rgba(255, 255, 255, 0.95);
 }
 .card-contact {
   display: flex;
+  flex-direction: column;
   gap: 8px;
   width: 100%;
 }
 .card-contact__btn {
-  flex: 1 1 0;
-  min-width: 0;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 40px;
-  padding: 0 10px;
-  border-radius: 6px;
-  font-family: var(--font-base);
-  font-size: 15px;
-  font-weight: 500;
+  gap: 8px;
+  width: 100%;
+  padding: calc(var(--gap, 8px) * 2) calc(var(--gap, 8px) * 3);
+  border: 1px solid var(--color-button-secondary-border);
+  border-radius: var(--border-radius-button);
+  background: var(--color-button-secondary-background);
+  color: var(--color-button-secondary-text);
+  font-family: var(--font-button);
+  font-style: var(--font-button-style);
+  font-weight: var(--font-button-weight);
+  font-size: var(--font-button-size);
+  text-transform: var(--font-button-transform, none);
+  letter-spacing: var(--font-button-letter-spacing, normal);
   line-height: 1;
-  white-space: nowrap;
-  color: #ffffff;
+  text-align: center;
   text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+  transition: background 0.3s ease-in, color 0.3s ease-in;
 }
-.card-contact__btn:hover,
-.card-contact__btn:focus-visible {
-  color: #ffffff;
-  background-color: #000000;
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .card-contact__btn:hover {
+    background: var(--color-button-secondary-background-hover);
+    color: var(--color-button-secondary-text-hover);
+  }
 }
 .card-contact__btn svg {
   flex-shrink: 0;
 }
-.card-contact__btn--call {
-  background-color: #dc3545;
-}
-.card-contact__btn--email {
-  background-color: #0d6efd;
-}
 .card__quick-add-container .card-contact__btn {
-  height: 34px;
-  font-size: 13px;
+  height: 32px;
+  padding-top: 0;
+  padding-bottom: 0;
+  font-size: calc(var(--font-button-size) - 2px);
 }
-@media (max-width: 399px) {
-  .card__quick-add-container .card-contact {
-    gap: 6px;
-  }
+@media (max-width: 599px) {
   .card__quick-add-container .card-contact__btn {
-    padding: 0 6px;
-    gap: 4px;
-    font-size: 12px;
+    padding: 1px 8px;
   }
 }
 .card__container:has(a:focus-visible), .card__container:has(button:focus-visible, .wt-featured-nav .secondary-navigation__link:focus-visible) {
