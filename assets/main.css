@@ -1248,6 +1248,10 @@ button[disabled], .wt-featured-nav [disabled].secondary-navigation__link {
 .card-contact__btn--call {
   background-color: #dc3545;
 }
+.card-contact__btn--call,
+.card-contact__btn--email {
+  border: 0;
+}
 .card-contact__btn--email {
   background-color: #0d6efd;
 }
