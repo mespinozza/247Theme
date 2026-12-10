@@ -1188,6 +1188,83 @@ button[disabled], .wt-featured-nav [disabled].secondary-navigation__link {
 .card__quick-add-container--desktop .wt-product__add-to-cart {
   margin: 0;
 }
+.card-contact-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+.card__quick-add-container--desktop .card-contact-wrap {
+  padding: 8px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+.card-contact__label {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--color-headings-text, var(--color-text));
+}
+.card__quick-add-container .card-contact__label {
+  font-size: 13px;
+}
+.card-contact {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+.card-contact__btn {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-family: var(--font-base);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.card-contact__btn:hover,
+.card-contact__btn:focus-visible {
+  color: #ffffff;
+  background-color: #000000;
+  transform: translateY(-1px);
+}
+.card-contact__btn svg {
+  flex-shrink: 0;
+}
+.card-contact__btn--call {
+  background-color: #dc3545;
+}
+.card-contact__btn--email {
+  background-color: #0d6efd;
+}
+.card__quick-add-container .card-contact__btn {
+  height: 34px;
+  font-size: 13px;
+}
+@media (max-width: 399px) {
+  .card__quick-add-container .card-contact {
+    gap: 6px;
+  }
+  .card__quick-add-container .card-contact__btn {
+    padding: 0 6px;
+    gap: 4px;
+    font-size: 12px;
+  }
+}
 .card__container:has(a:focus-visible), .card__container:has(button:focus-visible, .wt-featured-nav .secondary-navigation__link:focus-visible) {
   --outline-color: var(--color-links-active);
   outline: 2px solid var(--outline-color);

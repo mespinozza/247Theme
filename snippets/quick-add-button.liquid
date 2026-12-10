@@ -1,100 +1,38 @@
+{%- comment -%}
+  Product card call-to-action. Cards never add to cart; they offer phone and email contact instead.
+  Accepts:
+  - card_product: {Object} product shown on the card
+{%- endcomment -%}
 {%- liquid
-  assign card_has_weight = false
-  for variant in card_product.variants
-    if variant.weight > 0
-      assign card_has_weight = true
-      break
-    endif
-  endfor
+  assign contact_product = card_product
+  if contact_product.title == blank
+    assign contact_product = product
+  endif
+  assign email_subject = 'Product inquiry: ' | append: contact_product.title | url_encode
 -%}
-{% if card_has_weight %}
-{% if card_product.variants.size > 1 %}
-  <quick-add data-product-handle="{{ card_product.handle }}">
-    <button
-      aria-label="{{ 'products.product.choose_option' | t }}"
-      class="button--full-width hero__button--secondary"
-      type="button"
-      class="form__send__button wt-contact__form__send--{{ block.settings.button_select }}"
-      name="commit"
-      data-product-url="{{ card_product.url }}"
-      tabindex="0"
-      {% if card_product.available == false %}
-        disabled
-      {% endif %}
-      aria-label="
-        {%- if card_product.available -%}
-          {{ 'products.product.add_to_cart' | t }}
-        {%- else -%}
-          {{ 'products.product.sold_out' | t }}
-        {%- endif -%}
-      "
-    >
-      <span>
-        {%- if card_product.available -%}
-          {{ 'products.product.choose_option' | t }}
-        {%- else -%}
-          {{ 'products.product.sold_out' | t }}
-        {%- endif -%}
-      </span>
-    </button>
-  </quick-add>
-{% else %}
-  <product-form class="wt-product__add-to-cart" data-hide-errors="{{ gift_card_recipient_feature_active }}">
-    <div class="product-form__error-message-wrapper" role="alert" hidden>
-      <span class="product-form__error-message"></span>
-    </div>
-    {%- form 'product',
-      product,
-      id: product_form_id,
-      class: 'wt-product__add-to-cart_form form',
-      novalidate: 'novalidate',
-      data-type: 'add-to-cart-form'
-    -%}
-      {% if block.settings.show_gift_card_recipient and product.gift_card? %}
-        {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
-      {% endif %}
-      <div class="wt-product__add-to-cart_form--wrapper">
-        {% if block.settings.show_qty_selector %}
-          {% render 'component-counter' %}
-        {% endif %}
-        <input type="hidden" name="id" value="{{ card_product.selected_or_first_available_variant.id }}">
-        <button
-          aria-label="
-            {%- if card_product.selected_or_first_available_variant.available -%}
-              {{ 'products.product.add_to_cart' | t }}
-            {%- else -%}
-              {{ 'products.product.sold_out' | t }}
-            {%- endif -%}
-          "
-          id="ProductSubmitButton-{{ section.id }}"
-          type="submit"
-          name="add"
-          class="button--full-width hero__button--secondary"
-          {% if card_product.selected_or_first_available_variant.available == false %}
-            disabled
-          {% endif %}
-        >
-          <span>
-            {%- if card_product.selected_or_first_available_variant.available -%}
-              {{ 'products.product.add_to_cart' | t }}
-            {%- else -%}
-              {{ 'products.product.sold_out' | t }}
-            {%- endif -%}
-          </span>
-          <div class="loading-overlay__spinner hidden">
-            <svg
-              aria-hidden="true"
-              focusable="false"
-              class="spinner"
-              viewBox="0 0 66 66"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
-            </svg>
-          </div>
-        </button>
-      </div>
-    {%- endform -%}
-  </product-form>
-{% endif %}
-{% endif %}
+
+<div class="card-contact-wrap">
+<p class="card-contact__label">Need a Rep?</p>
+<div class="card-contact">
+  <a
+    href="tel:7325080943"
+    class="card-contact__btn card-contact__btn--call"
+    aria-label="Call us about {{ contact_product.title | escape }}"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/>
+    </svg>
+    <span>Call Us</span>
+  </a>
+  <a
+    href="mailto:info@247restaurantequipment.com?subject={{ email_subject }}"
+    class="card-contact__btn card-contact__btn--email"
+    aria-label="Email us about {{ contact_product.title | escape }}"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/>
+    </svg>
+    <span>Email Us</span>
+  </a>
+</div>
+</div>
