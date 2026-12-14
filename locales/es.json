@@ -572,7 +572,10 @@
         "markets_pro_disclaimer_label_express_checkout": "Al comprar, usted acepta los términos y condiciones %{markets_pro_terms} y %{privacy_policy} de Global-e, nuestro proveedor de servicios internacional",
         "usdc_cashback_additional_info": "Obtén un reembolso del 1% en USDC directamente en tu billetera.",
         "usdc_cashback_terms": "Se aplican términos",
-        "usdc_cashback_title": "1% de reembolso"
+        "usdc_cashback_title": "1% de reembolso",
+        "pending_payment": {
+          "open_test_payment": "Pago de prueba abierta"
+        }
       },
       "remote": {
         "errors": {
