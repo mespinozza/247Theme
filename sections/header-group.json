@@ -65,6 +65,9 @@
       "block_order": [
         "column_TjtJ7Y"
       ],
+      "custom_css": [
+        "a[href$=\"/cart\"] {display: none !important;}"
+      ],
       "settings": {
         "layout": "option_1",
         "sticky_header": true,
